@@ -4,44 +4,218 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo de Perfumes</title>
-    <link rel="stylesheet" href="style.css">
+
+    <style>
+/* CONFIGURAÇÕES GERAIS */
+body {
+    margin: 0;
+    padding: 0;
+    background: #0b0b0b;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+/* MENU SUPERIOR */
+header {
+    width: 100%;
+    background: #0f0f0f;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: #f2f2f2;
+    font-size: 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu ul li a:hover {
+    color: #ffcc00;
+}
+
+/* ÁREA PRINCIPAL */
+.hero {
+    margin-top: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 450px;
+    text-align: left;
+}
+
+.hero-text h3 {
+    color: #ffcc00;
+    letter-spacing: 2px;
+    font-size: 18px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin: 10px 0;
+    line-height: 1.1;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin: 15px 0 30px 0;
+    color: #cccccc;
+}
+
+.btn {
+    background: #ffcc00;
+    border: none;
+    padding: 14px 30px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #e6b800;
+}
+
+.hero-img img {
+    width: 260px;
+    filter: drop-shadow(0 0 30px #ffcc00);
+}
+
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text {
+        text-align: center;
+    }
+    .menu ul {
+        gap: 30px;
+    }
+}
+
+/* CATÁLOGO */
+.catalogo {
+    padding: 80px 40px;
+    max-width: 1500px;
+    margin: auto;
+    text-align: center;
+}
+
+.titulo-catalogo {
+    font-size: 38px;
+    margin-bottom: 50px;
+    color: #ffcc00;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #777;
+}
+
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.card p {
+    margin: 5px 0;
+    color: #ccc;
+}
+
+.btn {
+    display: block;
+    margin-top: 15px;
+    background: #25d366;
+    color: black;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1faa50;
+}
+</style>
 </head>
 <body>
 
-    <!-- MENU SUPERIOR -->
-    <header>
-        <nav class="menu">
-            <ul>
-                <li><a href="#">Promoções</a></li>
-                <li><a href="#">Importados</a></li>
-                <li><a href="#">Masculino</a></li>
-                <li><a href="#">Feminino</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+    <nav class="menu">
+        <ul>
+            <li><a href="#">Promoções</a></li>
+            <li><a href="importados.html">Importados</a></li>
+            <li><a href="masculino.html">Masculino</a></li>
+            <li><a href="feminino.html">Feminino</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <!-- SESSÃO PRINCIPAL -->
-    <section class="hero">
-        <div class="hero-text">
-            <h3>ESPECIAL</h3>
-            <h1>Parfum</h1>
-            <p>Fragrâncias pensadas para destacar sua essência e fazer você se sentir incrível.</p>
-            <button class="btn">Ver mais</button>
-        </div>
+<section class="hero">
+    <div class="hero-text">
+        <h3>ESPECIAL</h3>
+        <h1>Parfum</h1>
+        <p>Fragrâncias pensadas para destacar sua essência e fazer você se sentir incrível.</p>
+        <a class="btn" href="#catalogo">Ver mais</a>
+    </div>
 
-        <div class="hero-img">
-            <img src="img/158803-1200-auto.png" alt="Perfume">
-        </div>
-    </section>
-
-<!-- CATÁLOGO DE PERFUMES -->
+    <div class="hero-img">
+        <img src="img/158803-1200-auto.png" alt="Perfume">
+    </div>
+</section>
 
 <section class="catalogo" id="catalogo">
 <h2>Catálogo</h2>
 <div class="grid">
 
-
-<!-- CARD MODELO -->
 <div class="card">
 <img src="img/perfume1.jpg" alt="Perfume" />
 <h3>Nome do Perfume</h3>
@@ -49,7 +223,6 @@
 <p>Preço: R$ 149,90</p>
 <a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
 </div>
-
 
 <div class="card">
 <img src="img/perfume2.jpg" alt="Perfume" />
@@ -59,7 +232,6 @@
 <a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
 </div>
 
-
 <div class="card">
 <img src="img/perfume3.jpg" alt="Perfume" />
 <h3>Nome do Perfume</h3>
@@ -67,51 +239,6 @@
 <p>Preço: R$ 229,90</p>
 <a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
 </div>
-
-<div class="card">
-<img src="img/perfume3.jpg" alt="Perfume" />
-<h3>Nome do Perfume</h3>
-<p>Modelo: Kit Premium</p>
-<p>Preço: R$ 229,90</p>
-<a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
-</div>
-
-<div class="card">
-<img src="img/perfume3.jpg" alt="Perfume" />
-<h3>Nome do Perfume</h3>
-<p>Modelo: Kit Premium</p>
-<p>Preço: R$ 229,90</p>
-<a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
-</div>
-
-
-<div class="card">
-<img src="img/perfume3.jpg" alt="Perfume" />
-<h3>Nome do Perfume</h3>
-<p>Modelo: Kit Premium</p>
-<p>Preço: R$ 229,90</p>
-<a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
-</div>
- 
-<div class="card">
-<img src="img/perfume3.jpg" alt="Perfume" />
-<h3>Nome do Perfume</h3>
-<p>Modelo: Kit Premium</p>
-<p>Preço: R$ 229,90</p>
-<a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
-</div>
-
-
-<div class="card">
-<img src="img/perfume3.jpg" alt="Perfume" />
-<h3>Nome do Perfume</h3>
-<p>Modelo: Kit Premium</p>
-<p>Preço: R$ 229,90</p>
-<a class="btn" href="https://wa.me/5599999999999?text=Quero%20comprar%20este%20perfume">Comprar no WhatsApp</a>
-</div>
-
-<!-- Repita para criar até 10 cards -->
-
 
 </div>
 </section>
